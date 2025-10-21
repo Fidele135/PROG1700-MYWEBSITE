@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Sticky Navigation Bar */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+            z-index: 1000;
+            transition: background 0.3s;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffdd59;
+        }
+
+        header {
+            padding: 120px 20px 20px 20px;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin: 0;
+        }
+
+        p {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        img.profile {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin-top: 20px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        img.profile:hover {
+            transform: scale(1.05);
+        }
+
+        section {
+            padding: 40px 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            color: #6a11cb;
+            margin-bottom: 15px;
+        }
+
+        p.section-text {
+            max-width: 600px;
+            margin: 0 auto 20px auto;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background-color: #6a11cb;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #2575fc;
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sticky Navigation Bar -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+    </nav>
+
+    <header>
+        <h1>About Me</h1>
+        <p>Hello, my name is Fidele Fiki. I was born in South Africa and moved to Canada six years ago, an experience that has
+        shaped both my outlook on life and my personal growth. I still remember seeing snow for the very first time it felt
+        like a dream come true and one of the many reasons I truly enjoy living in this country.
+        
+        Sports have always been a big part of my life. I enjoy playing basketball, volleyball, and track and field, and I
+        continue to run regularly to stay active and motivated. These experiences have taught me the values of discipline,
+        teamwork, and perseverance, which I carry into everything I do.
+        
+        Outside of sports, I also have a passion for cooking. I find it both creative and relaxing, and it gives me a way to
+        share something meaningful with others.
+        
+        At my core, I am someone who values growth, resilience, and new opportunities. My journey from South Africa to Canada
+        reflects my adaptability and determination to succeed. Looking ahead, my goal is to continue developing my skills,
+        embrace new challenges, and contribute in meaningful ways to both my community and my career.</p>
+        <img src="myphoto.jpg" alt="Fidele Fiki" class="profile">
+        <br>
+        <button onclick="location.href='index.html'">Back to Home</button>
+    </header>
+
+    <section id="who">
+        <h2>Who I Am</h2>
+        <p class="section-text">Hi, I’m Fidele Fiki! I love meeting new people, trying new things, and building projects that bring ideas to life. I
+        moved to Canada because I was amazed by how beautiful it looked and I wanted to finally see snow. Experiencing it for
+        the first time was like a dream come true!
+        
+        What I enjoy most about Canada is not just the scenery, but how kind and welcoming people are. This place truly feels
+        like home to me.</p>
+    </section>
+
+    <section id="interests">
+        <h2>My Interests</h2>
+        <p class="section-text">I enjoy playing basketball, track and field, and volleyball they are my favorite sports and a big part of my life.
+        These activities keep me active, motivated, and constantly improving. Through sports, I’ve learned the importance of
+        discipline, teamwork, and perseverance, values I carry into everything I do.
+        
+        Beyond athletics, I also enjoy learning new skills and sharing ideas with others, as I believe growth comes from both
+        personal effort and collaboration.</p>
+    </section>
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <p class="section-text">You can reach me at: <a href="fikifidele@gmail.com">fikifidele@gmail.com</a>
+        </p>
+        <p class="section-text">You can call me at: <a href="902-968-1877">902-968-1877</a>
+        </p>
+    </section>
+
+    <script>
+        // Fade-in animation for sections on scroll
+        const sections = document.querySelectorAll('section');
+        window.addEventListener('scroll', () => {
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    section.classList.add('show');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

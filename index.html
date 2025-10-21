@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Sticky Navigation Bar */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+            z-index: 1000;
+            transition: background 0.3s;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffdd59;
+        }
+
+        header {
+            padding: 120px 20px 40px 20px;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin: 0;
+        }
+
+        p {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        .about-preview {
+            background-color: rgba(255, 255, 255, 0.2);
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 600px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .about-preview.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .about-preview h2 {
+            color: #ffdd59;
+            margin-bottom: 10px;
+        }
+
+        .about-preview p {
+            color: white;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background-color: #ffdd59;
+            color: #333;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ffc107;
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sticky Navigation Bar -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="AboutMe.html">About Me</a>
+    </nav>
+
+    <header>
+        <h1>Welcome to My Website</h1>
+        <p>Hello, my name is Fidele Fiki, and I am passionate about technology, creativity, and continuous learning. I enjoy
+        turning ideas into reality and constantly seek opportunities to grow both personally and professionally.
+        
+        I have experience in web development and creative projects, where I’ve developed skills in problem-solving, teamwork,
+        and adaptability. I take pride in bringing both creativity and focus to everything I do, always aiming to deliver
+        meaningful results.
+        
+        Beyond my work, I am motivated by helping others, lifelong learning, and innovation. I believe in setting high standards
+        for myself and staying curious about the world around me.
+        
+        When I’m not focused on projects, I enjoy gaming, exploring new ideas, and staying active, which keeps me balanced and
+        inspired.
+        
+        My goal is to build a meaningful career in technology and creativity, contribute to impactful projects, and create
+        solutions that improve people’s lives.</p>
+    </header>
+
+    <div class="about-preview" id="preview">
+        <h2>About Me Preview</h2>
+        <p>I’m passionate about [your passion]. I enjoy exploring new things, learning, and creating projects that make
+            a difference. I also like hobbies such as [hobby 1] and [hobby 2].</p>
+    </div>
+
+    <button onclick="location.href='AboutMe.html'">Read More About Me</button>
+
+    <script>
+        // Fade-in animation on scroll
+        window.addEventListener('scroll', function () {
+            const preview = document.getElementById('preview');
+            const rect = preview.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 100) {
+                preview.classList.add('show');
+            }
+        });
+    </script>
+</body>
+
+</html>
